@@ -5,6 +5,7 @@
 !/index.html
 !/demo/
 !/scripts/
+!/docs/
 
 **/.DS_Store
 **/node_modules/

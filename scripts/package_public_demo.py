@@ -16,7 +16,9 @@ if destination.exists():
 destination.mkdir()
 allowed = {".html", ".js", ".css", ".md", ".cjs", ".py", ".json", ".svg", ".wasm", ".txt"}
 count = 0
-for directory in [root / "demo", root / "scripts"]:
+for directory in [root / "demo", root / "scripts", root / "docs"]:
+    if not directory.exists():
+        continue
     for file in sorted(directory.rglob("*")):
         relative = file.relative_to(root)
         if file.is_symlink():
