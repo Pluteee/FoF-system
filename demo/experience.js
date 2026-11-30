@@ -179,7 +179,6 @@ function renderDxDashboard(){
   host('dashboard').innerHTML=`${dxHead('DILI·FoF / INVESTMENT DESK','国家创投母基金投资管理驾驶舱','',`<div class="dx-dashboard-export">${dxAiButton('智能问数与决策辅助','ai-dashboard')}<details><summary>导出数据与图表 ↓</summary><div class="dx-dashboard-export-menu"><button data-dx-action="export-dashboard-data">导出数据 CSV</button><button data-dx-action="export-dashboard-report">导出图表报告 HTML</button></div></details></div>`)}
     ${dxDataNotice()}${dxDashboardFlow()}
     ${dxRegionalComparison()}
-    ${window.nrDashboardPanel?.()||''}
     ${daDashboard()}
     ${dxDashboardIssues()}
     `;
@@ -375,7 +374,7 @@ function dxDealResults(){
 }
 function renderDxDeals(){
   if(dx.dealId){renderDxDealDetail();return}
-  host('projects').innerHTML=`${dxHead('DIRECT INVESTMENT / PROJECT REGISTER','直投项目档案','',`${dxAiButton('AI分析当前清单','ai-deals-list')}${`<button class="dx-outline" data-dx-action="export-deals">导出当前清单 ↓</button>`}`)}
+  host('projects').innerHTML=`${dxHead('DIRECT INVESTMENT / PROJECT REGISTER','直投项目档案','',`<button class="dx-outline" data-mp-action="open">✦ 相似项目推荐</button>${dxAiButton('AI分析当前清单','ai-deals-list')}<button class="dx-outline" data-dx-action="export-deals">导出当前清单 ↓</button>`)}
     ${dxScopeTabs('deal')}${dxDataNotice(dx.dealRegion)}
     <div id="dxDealStats">${dxDealStats()}</div>
     <div id="dxDealAnalysis">${dxDealAnalysis(dxDealFiltered())}</div>

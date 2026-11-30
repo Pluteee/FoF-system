@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="application-review.css?v=20261021-performance" /><link rel="stylesheet" href="application-ai.css?v=20261022-map-review" />
   <link rel="stylesheet" href="performance.css?v=20261022-intro" /><link rel="stylesheet" href="performance-intake.css?v=20261022-materials" /><link rel="stylesheet" href="performance-journey.css?v=20261026-guided" />
   <link rel="stylesheet" href="risk-monitor.css?v=20261022-ranking" /><link rel="stylesheet" href="risk-monitor-settings.css?v=20261026-custom" />
-  <link rel="stylesheet" href="workflow-nav.css" />
+  <link rel="stylesheet" href="workflow-nav.css?v=20261130" />
   <link rel="stylesheet" href="brand.css?v=20261026-brand" />
 </head>
 <body>
@@ -45,6 +45,7 @@
         <button data-view="projects" aria-label="直投项目" title="直投项目"><span class="ico">◇</span><span>直投项目</span></button>
         <button data-view="managers" aria-label="基金管理人" title="基金管理人"><span class="ico">♙</span><span>基金管理人</span></button>
         <button data-view="lookthrough" aria-label="穿透管理" title="穿透管理"><span class="ico">⌁</span><span>穿透管理</span></button>
+        <button data-view="linkage" aria-label="联动分析" title="联动分析"><span class="ico">⤨</span><span>联动分析</span></button>
         <button data-view="performance" aria-label="绩效监测评价" title="绩效监测评价"><span class="ico">◈</span><span>绩效监测评价</span></button>
         <button data-view="riskmonitor" aria-label="风险监测" title="风险监测"><span class="ico">♢</span><span>风险监测</span></button>
         <button data-view="applications" aria-label="批量申报评估" title="批量申报评估"><span class="ico">☷</span><span>批量申报评估</span></button>
@@ -59,6 +60,7 @@
       <header class="topbar"><div class="crumb">工作台 <span style="margin:0 8px;color:#bec7d4">/</span> <b id="crumbText">管理驾驶舱</b></div><div class="top-actions"><div class="search">⌕　搜索基金、项目…</div><div class="bell">♧<i class="dot"></i></div><div class="user"><div class="avatar">李</div><div><b style="font-size:12px">演示用户</b><div style="font-size:10px;color:#96a1b2">投资管理部</div></div></div></div></header>
       <div class="content">
         <section id="dashboard" class="view"><p>正在加载 DILI·FoF 工作台……</p></section>
+        <section id="linkage" class="view section-hidden"></section>
         <section id="funds" class="view section-hidden"><p>正在加载 DILI·FoF 工作台……</p></section>
         <section id="projects" class="view section-hidden"><p>正在加载 DILI·FoF 工作台……</p></section>
         <section id="approvals" class="view section-hidden"><p>正在加载 DILI·FoF 工作台……</p></section>
@@ -81,14 +83,15 @@
   <script src="bottom-profile.js?v=20261021-objects"></script>
   <script src="dashboard-analysis.js?v=20261021-objects"></script>
   <script src="region-analysis.js?v=20261022-grouped"></script>
-  <script src="experience.js?v=20261026-dili"></script><script src="lookthrough-paths.js?v=20261026-drilldown"></script>
+  <script src="experience.js?v=20261130"></script><script src="lookthrough-paths.js?v=20261026-drilldown"></script>
   <script src="workbench.js?v=20261020-reporting"></script>
   <script src="diligence.js?v=20261026-submit"></script><script src="diligence-journey.js?v=20261026-submit"></script>
   <script src="application-review.js?v=20261022-map-review"></script>
   <script src="performance-files.js?v=20261021-performance"></script><script src="application-ai.js?v=20261022-map-review"></script>
   <script src="performance.js?v=20261026-guided"></script><script src="performance-intake.js?v=20261026-guided"></script><script src="performance-journey.js?v=20261026-guided"></script>
-  <script src="national-risk.js?v=20261021-analysis"></script>
-  <script src="linkage-analysis.js?v=20261022-compact"></script>
+  <script src="national-risk.js?v=20261130"></script>
+  <script src="linkage-analysis.js?v=20261130"></script>
+  <script src="project-recommendations.js?v=20261130"></script>
   <script src="risk-monitor.js?v=20261026-custom"></script><script src="risk-monitor-settings.js?v=20261026-custom"></script>
   <script src="partner-bootstrap.js?v=20261026-dili"></script>
   <script src="workflow-bootstrap.js?v=20261026-dili"></script>

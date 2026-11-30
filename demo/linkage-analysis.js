@@ -71,5 +71,7 @@ document.addEventListener('change',e=>{if(!['laSubject','laMode'].includes(e.tar
 document.addEventListener('submit',e=>{if(e.target.id!=='laScenario')return;e.preventDefault();if(!nrNational()||!e.target.reportValidity())return;try{Object.assign(laState,laReadForm(e.target),{notice:'已按当前参数重新测算，未修改正式投资或分配台账。'});laRefresh()}catch(error){laState.notice=error.message;laRefresh()}});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-la-action]');if(!b||!nrNational())return;try{const action=b.dataset.laAction;if(action==='history-export'){const h=laHistory().find(h=>h.id===b.dataset.id);if(h)laExport(h);return}const form=document.getElementById('laScenario');if(!form?.reportValidity())return;Object.assign(laState,laReadForm(form));const snapshot=laSnapshot();if(action==='save'){laSave(snapshot);laState.notice='已保存参数与结果快照；不计入真实收益或损失。'}else if(action==='copy'){await navigator.clipboard.writeText(snapshot.text);laState.notice='已复制测算结论和口径说明。'}else if(action==='export'){laExport(snapshot);laState.notice='已导出包含参数、路径、结果及来源的JSON明细。'}laRefresh()}catch(error){laState.notice='操作未完成：'+error.message;laRefresh()}});
 nrPanel=laPanel;
-window.nrDashboardPanel=laPanel;
+window.nrDashboardPanel=()=>'';
+labels.linkage='联动分析';
+renderers.linkage=()=>{host('linkage').innerHTML=dxHead('LINKAGE ANALYSIS / PROJECT SCENARIOS','联动分析','选择底层项目，测算退出收益或风险对区域基金、国家母基金的影响。')+laPanel()};
 if(state.view==='dashboard')renderDxDashboard();

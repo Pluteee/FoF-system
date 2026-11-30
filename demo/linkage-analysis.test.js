@@ -1,5 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const store=new Map(),ctx=vm.createContext({console,URLSearchParams,location:{search:''},state:{view:'test'},window:{},localStorage:{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v)},document:{addEventListener(){},getElementById(){return null}},escapeHTML:v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')});
+ctx.labels={};ctx.renderers={};
 const run=s=>vm.runInContext(s,ctx);
 for(const f of ['source-data.js','scenario-data.js'])vm.runInContext(fs.readFileSync(__dirname+'/'+f,'utf8'),ctx);
 run(`const dxRegions=[{id:'shenzhen',city:'深圳',short:'湾区基金'},{id:'shanghai',city:'上海',short:'长三角基金'},{id:'beijing',city:'北京',short:'京津冀基金'}];
@@ -39,7 +40,6 @@ run("laState.mode='risk'");assert.match(run('laPanel()'),/name="loss"/);assert.m
 run(`const evil={...snapshot,subject:'<script>evil()</script>'};dxPaths.push({enterprise:evil.subject,region:'shenzhen',kind:'indirect',fundId:'SF01',invest:.1,share:.2});laState.subject=evil.subject`);
 assert(!run('laPanel()').includes('<script>evil()'));assert(run('laPanel()').includes('&lt;script&gt;'));
 const experience=fs.readFileSync(__dirname+'/experience.js','utf8'),dashboard=experience.slice(experience.indexOf('function renderDxDashboard(){'),experience.indexOf('const dxRegionIndirect'));
-assert(dashboard.indexOf('${dxRegionalComparison()}')<dashboard.indexOf('${window.nrDashboardPanel'));
-assert(dashboard.indexOf('${window.nrDashboardPanel')<dashboard.indexOf('${daDashboard()}'));
-assert.equal((dashboard.match(/window\.nrDashboardPanel/g)||[]).length,1);
+assert.equal((dashboard.match(/window\.nrDashboardPanel/g)||[]).length,0);
+assert.equal(ctx.labels.linkage,'联动分析');assert.equal(typeof ctx.renderers.linkage,'function');
 console.log('linkage analysis: exit proceeds/principal/profit, partial exit and fees, risk impairment, regional and optional national attribution, unknown vs zero, application-cost isolation, direct-path dedup, stable parameter identity, immutable snapshot, escaping, preserved coordination and section order OK');
