@@ -1,7 +1,7 @@
 'use strict';
 // Project-level, pro-rata scenario attribution. Not a fund waterfall or a distribution instruction.
 const laState={subject:'',mode:'exit',multiple:3,portion:100,loss:50,fee:0,overrides:{},national:{},answer:'',notice:''};
-const laKey='diki-public-linkage-scenarios-v1';
+const laKey='diki-internal-20260710-linkage-scenarios-v1';
 const laCoordinationPanel=nrPanel;
 const laE=v=>escapeHTML(String(v??''));
 const laValid=v=>v!==null&&v!==undefined&&String(v).trim()!==''&&Number.isFinite(Number(v))&&Number(v)>=0;

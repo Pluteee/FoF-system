@@ -1,6 +1,6 @@
 'use strict';
 // Separate role-scoped demo portal. URL parameters are routing hints, never authentication.
-const ppKey='diki-public-demo-reporting-v1';
+const ppKey='diki-internal-20260710-demo-reporting-v1';
 const ppParams=new URLSearchParams(window.location.search);
 const ppRegions=[
   {id:'shenzhen',city:'深圳',name:'粤港澳大湾区创业投资引导基金'},
@@ -13,8 +13,8 @@ const ppRole=ppParams.get('role'),ppTarget=ppParams.get('target');
 const ppObject=ppRole==='region'?ppRegions.find(r=>r.id===ppTarget):ppRole==='fund'?ppFunds.find(f=>f.id===ppTarget):ppRole==='project'?ppProjects.find(d=>d.id===ppTarget):null;
 const ppState={period:['2026-Q3','2026-Q4','2026-Y'].includes(ppParams.get('period'))?ppParams.get('period'):'2026-Q3',tab:'overview',actor:'reporter',inviteKind:'fund',inviteTarget:'',message:'',aiQuestion:'',aiAnswer:''};
 const ppRegion=ppRole==='region'?ppTarget:ppObject?.region;
-const ppCollabKey='diki-public-demo-collaboration-v1';
-const ppAiKey='diki-public-demo-workspace-ai-v1';
+const ppCollabKey='diki-internal-20260710-demo-collaboration-v1';
+const ppAiKey='diki-internal-20260710-demo-workspace-ai-v1';
 const ppCadence='月 / 季 / 年';
 const ppDefinitions=[
   ['早中期','总部统一阶段定义：早期为产品或商业化验证前，中期为已有收入或规模化验证阶段。'],

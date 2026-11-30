@@ -18,16 +18,17 @@ for(const [value,bucket] of [[null,'未披露'],['','未披露'],[undefined,'未
  context.boundary=value;assert.equal(run('bpValueBucket(boundary)'),bucket);
 }
 run(`bpState.scope='all'`);assert.equal(run('bpRows().length'),58);
-assert.equal(run('bpRows().filter(r=>r.name==="演示·青屿科技").length'),1);
-assert.equal(run('bpProfile("演示·青屿科技").valuation'),null);
+run('const testCompany=dxDealCompany(sourceWorkbook.deals[0].name)');
+assert.equal(run('bpRows().filter(r=>r.name===testCompany).length'),1);
+assert.equal(run('bpProfile(testCompany).valuation'),null);
 run(`wbRecords.push({id:'draft',type:'project',target:'DI01',period:'2026-Q3',version:1,status:'draft',values:{valuation:'990000',valuationDate:'2026-09-30',valuationBasis:'投后估值'}})`);
-assert.equal(run('bpProfile("演示·青屿科技").valuation'),null);
+assert.equal(run('bpProfile(testCompany).valuation'),null);
 run(`wbRecords[0].status='confirmed';wbRecords[0].id='confirmed'`);
-assert.equal(run('bpProfile("演示·青屿科技").valuation'),99);
-assert.equal(run('bpProfile("演示·青屿科技").reportId'),'confirmed');
-run(`wbRecords[0].values.valuationBasis='投前估值'`);assert.equal(run('bpProfile("演示·青屿科技").valuation'),null);
+assert.equal(run('bpProfile(testCompany).valuation'),99);
+assert.equal(run('bpProfile(testCompany).reportId'),'confirmed');
+run(`wbRecords[0].values.valuationBasis='投前估值'`);assert.equal(run('bpProfile(testCompany).valuation'),null);
 run(`wbRecords[0].confirmedSnapshot={fields:{valuation:0,valuationDate:'2026-09-30',valuationBasis:'投后'}}`);
-assert.equal(run('bpProfile("演示·青屿科技").valuation'),0);
+assert.equal(run('bpProfile(testCompany).valuation'),0);
 run(`bpState.scope='indirect'`);
 for(const dimension of ['round','valuation']){
  context.dimension=dimension;

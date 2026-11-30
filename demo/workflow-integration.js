@@ -1,5 +1,5 @@
 'use strict';
-const riKey='diki-public-system-connectors-v1';
+const riKey='diki-internal-20260710-system-connectors-v1';
 const riState={payload:'',mapping:{},preview:null};
 const riScope=()=>`${fsAccount().version}:${fsObject[fsAccount().version]?.id}`;
 const riAllowed=()=>['region','fund'].includes(fsAccount()?.version);

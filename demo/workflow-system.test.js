@@ -22,7 +22,7 @@ const context=vm.createContext({
   wbRecords:rows,
   wbPersist:()=>true,
   wbRead:()=>[],
-  wbStoreKey:'diki-public-demo-reporting-v1',
+  wbStoreKey:'diki-internal-20260710-demo-reporting-v1',
   wbSyncPaths:()=>{syncs++},
   wbId:prefix=>`${prefix}-${rows.length+1}`,
   wbNow:()=>`2026-10-19 10:0${rows.length}:00`,

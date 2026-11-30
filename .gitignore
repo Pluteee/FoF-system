@@ -1,4 +1,4 @@
-# Publish only explicitly reviewed public sources. Private working files stay local.
+# Track reviewed website sources and authorized data snapshots; exclude original files and secrets.
 /*
 !/.gitignore
 !/README.md

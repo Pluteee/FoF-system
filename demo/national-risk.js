@@ -1,5 +1,5 @@
 'use strict';
-const nrKey='diki-public-national-risk-tasks-v1';
+const nrKey='diki-internal-20260710-national-risk-tasks-v1';
 const nrState={subject:''};
 const nrE=value=>escapeHTML(String(value??''));
 const nrRead=()=>{try{const rows=JSON.parse(localStorage.getItem(nrKey)||'[]');return Array.isArray(rows)?rows:[]}catch{return []}};

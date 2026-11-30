@@ -15,7 +15,7 @@ function dvProgress(id){
  const fields=record?.confirmedSnapshot?.fields||record?.details?.fields;
  const raw=fields?.ytdInvestment,investment=raw!==''&&raw!=null&&Number.isFinite(Number(raw))&&Number(raw)>=0?Number(raw):null;
  let prospects=null;
- try{const raw=localStorage.getItem('diki-public-workflow-prospects-v1');if(raw!==null){const all=JSON.parse(raw);if(Array.isArray(all))prospects=all.filter(x=>x.scope==='region:'+id)}}catch{}
+ try{const raw=localStorage.getItem('diki-internal-20260710-workflow-prospects-v1');if(raw!==null){const all=JSON.parse(raw);if(Array.isArray(all))prospects=all.filter(x=>x.scope==='region:'+id)}}catch{}
  const active=prospects?.filter(x=>!['暂缓','终止'].includes(x.stage));
  const advancing=active?.filter(x=>['立项','尽调','投决准备','决策通过'].includes(x.stage));
  const reserve=active?.filter(x=>['接洽中','初筛评估'].includes(x.stage));

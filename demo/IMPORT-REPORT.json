@@ -1,0 +1,23 @@
+{
+  "kind": "workbook",
+  "version": "internal-20260710",
+  "asOf": "2026-07-10",
+  "fileName": "母基金出资情况汇总.xlsx",
+  "unit": "亿元",
+  "unitStatus": "原表未标注单位，沿用页面亿元口径，待业务确认",
+  "sha256": "4cd8cc6e628787a69267c836351445695990bfa634bedc51f011f60c6975f821",
+  "parent": "粤港澳大湾区创业投资引导基金",
+  "disclosure": "深圳基本档案来自原始工作簿；申请不等于实际投资或实缴。上海、北京及表外运营数据仍为演示。",
+  "controls": {
+    "funds": {
+      "count": 34,
+      "size": 200.941,
+      "request": 57.8795
+    },
+    "deals": {
+      "count": 38,
+      "round": 74.855,
+      "request": 14.388
+    }
+  }
+}

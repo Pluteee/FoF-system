@@ -32,7 +32,7 @@ assert.equal(run('laPaths(sourceName)[0].cost'),null);
 assert.equal(run('laPaths(sourceName)[0].source'),'仅立项 / 申请档案，非投资成本');
 run(`laState.subject=projectName;const snapshot=laSnapshot();laState.multiple=8`);assert.equal(run('snapshot.config.multiple'),3);assert.match(run('snapshot.text'),/未模拟基金整体/);
 run('laSave(snapshot)');assert.equal(run('laHistory().length'),1);
-store.set('diki-public-linkage-scenarios-v1','invalid-json');assert.throws(()=>run('laSave(snapshot)'),/未覆盖/);assert.equal(store.get('diki-public-linkage-scenarios-v1'),'invalid-json');store.delete('diki-public-linkage-scenarios-v1');
+store.set('diki-internal-20260710-linkage-scenarios-v1','invalid-json');assert.throws(()=>run('laSave(snapshot)'),/未覆盖/);assert.equal(store.get('diki-internal-20260710-linkage-scenarios-v1'),'invalid-json');store.delete('diki-internal-20260710-linkage-scenarios-v1');
 const html=run('laPanel()');assert.match(html,/<h2>联动分析<\/h2>/);assert.match(html,/原有任务内容/);assert.equal((html.match(/id="nationalRiskLinkage"/g)||[]).length,1);assert.match(html,/id="nationalCoordinationTasks"/);
 assert.match(html,/la-mini-network/);assert(!html.includes('class="la-metrics"'));assert(!html.includes('class="la-network"'));
 const primary=html.slice(html.indexOf('<div class="la-controls">'),html.indexOf('<details class="la-assumptions">'));assert.match(primary,/name="multiple"/);assert(!primary.includes('name="portion"'));assert(!primary.includes('name="fee"'));assert.match(html,/name="portion"/);assert.match(html,/name="fee"/);assert(!html.includes('<details open'));

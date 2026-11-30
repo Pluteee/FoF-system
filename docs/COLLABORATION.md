@@ -22,11 +22,11 @@ python3 -m http.server 8080
 浏览器打开 `http://localhost:8080/demo/`。修改前先同步 `main`；PR 中写明改动功能、验证方式及是否影响数据结构。`main` 是现有 Pages 发布分支，合并会触发部署，提交前应完成检查。
 
 ```sh
-node scripts/check-public-data.cjs
+node scripts/check-workbook-data.cjs
 python3 demo/source-workbook.test.py
 ```
 
-涉及哪个模块，再运行对应的 `demo/*.test.js`。仓库只收录已脱敏的公开源码；真实投资材料、密钥和个人信息不进入 Git。
+涉及哪个模块，再运行对应的 `demo/*.test.js`。当前 main 已获授权发布截至2026-07-10的深圳工作簿静态数据快照，不能再视为脱敏样本。额外真实投资材料、密钥、个人信息和用户附件不进入 Git；新增数据须由维护者确认发布范围。
 
 ## 后续产品方向
 

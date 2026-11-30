@@ -1,6 +1,6 @@
 'use strict';
 // Local diligence prototype. Files are evidence, never executable instructions.
-const ddKey='diki-public-diligence-workspace-v2';
+const ddKey='diki-internal-20260710-diligence-workspace-v2';
 const ddRead=()=>{try{const value=JSON.parse(localStorage.getItem(ddKey)||'[]');return Array.isArray(value)?value:[]}catch{return []}};
 const ddCases=ddRead(),ddUI={type:'fund',id:null,tab:'overview',query:'',legacy:false};
 const ddClone=value=>JSON.parse(JSON.stringify(value));
@@ -97,7 +97,7 @@ function ddCasePage(c){if(typeof djCase==='function')return djCase(c);const tabs
 renderWbAi=function(){const c=ddCurrent();host('aiworkbench').innerHTML=`<div class="dd-workspace">${c?ddCasePage(c):ddHome()}</div>`};
 renderers.aiworkbench=renderWbAi;
 
-async function ddFileStore(mode,key,value){return new Promise((resolve,reject)=>{const request=indexedDB.open('diki-public-diligence-evidence-v1',1);request.onupgradeneeded=()=>request.result.createObjectStore('files');request.onerror=()=>reject(request.error);request.onsuccess=()=>{const db=request.result,tx=db.transaction('files',mode),store=tx.objectStore('files');let result;const operation=mode==='readwrite'?store.put(value,key):store.get(key);operation.onsuccess=()=>result=operation.result;tx.oncomplete=()=>{db.close();resolve(result)};tx.onerror=()=>{db.close();reject(tx.error)}}})}
+async function ddFileStore(mode,key,value){return new Promise((resolve,reject)=>{const request=indexedDB.open('diki-internal-20260710-diligence-evidence-v1',1);request.onupgradeneeded=()=>request.result.createObjectStore('files');request.onerror=()=>reject(request.error);request.onsuccess=()=>{const db=request.result,tx=db.transaction('files',mode),store=tx.objectStore('files');let result;const operation=mode==='readwrite'?store.put(value,key):store.get(key);operation.onsuccess=()=>result=operation.result;tx.oncomplete=()=>{db.close();resolve(result)};tx.onerror=()=>{db.close();reject(tx.error)}}})}
 function ddBuildReport(c){const s=ddStats(c),ms=ddMaterials(c),checks=ddCheck(c),version=c.reports.length+1;
  const sections=[{title:'一、执行摘要与尽调范围',body:`本报告为${ddTemplate(c.type).label}工作底稿，不是投决通过意见。\n本次范围：${c.scope}\n资料${s.received}/${s.materials}类已收集，${s.verified}类已核验；${s.missing}类未完成核验。章节核查${s.checked}/${ddGroups(c).length}，发现风险${s.risks}章，未闭环事项${s.open}项。\n资料尚不完整时，不据此认定不存在风险。`},
  {title:'二、对象事实与资料基础',body:c.baseline.facts.map(f=>f.text+'\n依据：'+f.source).join('\n\n')+'\n\n原档案待补：\n'+c.baseline.gaps.join('\n')}];

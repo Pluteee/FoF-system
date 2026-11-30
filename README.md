@@ -1,6 +1,8 @@
 # DILI·FoF 母基金投资管理平台
 
-本项目是静态交互原型，品牌为 DILI·FoF。三地区域母基金名称及管理团队采用公开信息；子基金、企业、金额、业务描述、经营状态和投资关系继续使用虚构情景，不代表实际投资事实，也不代表本平台为相关机构的官方系统。
+本项目是 DILI·FoF 交互原型。当前 `main` 已按维护者授权发布深圳原始 Excel 数据快照：34 支子基金、38 笔直投申请，截至 **2026-07-10**。深圳名称、管理人、行业、注册地、规模与申请出资来自工作簿，不再属于脱敏虚构样本。上海、北京及表外运营指标仍为演示。本平台不代表相关机构的官方系统。
+
+原表未标金额单位，页面暂沿用亿元并注明待确认；申请和融资规模不等于实际投资或实缴。原始 Excel 不进入仓库。源码中的数据快照会随静态网站发布；“内部数据版”是来源标识，不代表有访问控制。替换前脱敏版保留于 `before-workbook-data-2026-11-30` 标签。
 
 ## 打开演示
 
@@ -32,33 +34,33 @@
 
 ## 数据与本机记录
 
-- `demo/source-data.js` 为独立生成的虚构样本，生成器为 `demo/generate-synthetic-data.cjs`。保留技术ID及分页、重复轮次等演示结构，名称、注册城市、行业、摘要与金额均重新生成；不发布真实名称对照表。
+- `demo/source-data.js` 为获准发布的深圳工作簿快照，保留来源工作表、行号和合计控制数；`demo/IMPORT-REPORT.json` 记录导入摘要。旧版虚构生成器 `demo/generate-synthetic-data.cjs` 仅供恢复演示样本，不应覆盖当前数据。
 - `demo/scenario-data.js` 仅在区域母基金名称及管理团队使用公开身份，业务数值与下层对象均为虚构运营情景。
-- 公开版使用 `diki-public-*` 浏览器存储空间，不读取旧版任务、附件与历史记录。上传和填写的数据仅保存在使用者自己的浏览器，不会随源码或发布包上传。
+- 当前版本使用 `diki-internal-20260710-*` 浏览器存储，与旧脱敏样本的任务和附件隔离。用户上传和填写的数据仅保存在各自浏览器；仓库中的深圳快照是已发布的静态数据。
 - 全国地图的公开地理数据及第三方代码许可证保留在演示目录中。
 
 区域母基金的公开名称为“粤港澳大湾区创业投资引导基金”“长三角创业投资引导基金”“京津冀创业投资引导基金”，依据[国家发展改革委公布的基金启动信息](https://www.ndrc.gov.cn/xwdt/xwfb/202512/t20251226_1402664.html)。管理团队展示为深创投集团、国投创合、中金资本，依据[北京市政府公开信息](https://kw.beijing.gov.cn/xwdt/mtbd/202512/t20251226_4365852.html)。本页面使用管理团队的通用名称，不替代管理人登记或协议核验。
 
 品牌图标位于 `demo/dili-mark.svg`，为蓝绿渐变的几何 D 与分层网络节点组合；`demo/brand.css` 统一侧栏、分层登录、企业工作台和填报入口的标识。浏览器页签使用同一 SVG 图标。
 
-## 准备 GitHub 上传文件
+## 维护和发布当前数据版
 
 在项目根目录运行：
 
 ```sh
-node scripts/check-public-data.cjs
-python3 scripts/package_public_demo.py
+node scripts/check-workbook-data.cjs
+python3 demo/source-workbook.test.py
 ```
 
-将生成的 `public-release/public-demo/` **目录内的内容**作为 GitHub 仓库文件；也可以先解压 `public-release/public-demo.zip` 再上传。发布包只收录本说明、Git忽略配置、根目录兼容入口、`demo/` 和公开维护脚本，不包含原始工作簿、照片、OCR、预览、私有交接材料或本机依赖。
+通过分支和 PR 更新本仓库，合并 `main` 后由 Cloudflare Pages 发布 `demo/`。旧的 `check-public-data.cjs` 和 `package_public_demo.py` 专用于虚构脱敏版，会拒绝当前工作簿数据；不要绕过检查将其标为脱敏版。原始工作簿、照片、私有材料、用户附件和密钥不进入仓库。
 
-根目录的 `.gitignore` 使用允许列表，供本地 Git 提交使用。手动网页上传时以生成的发布目录为准。
+根目录的 `.gitignore` 使用允许列表，供本地 Git 提交使用。不要使用旧的 public-demo 发布包覆盖当前工作簿数据版。
 
 ## 校验
 
 ```sh
-node scripts/check-public-data.cjs
+node scripts/check-workbook-data.cjs
 python3 demo/source-workbook.test.py
 ```
 
-各功能测试可分别运行 `node demo/功能名称.test.js`。源码更改后应重新校验、生成发布包。
+各功能测试可分别运行 `node demo/功能名称.test.js`。源码更改后应重新校验，通过 Git 提交发布。

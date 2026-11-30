@@ -18,9 +18,9 @@ const coreDeals=()=>coreRegion().hasWorkbook?sourceWorkbook.deals:demoScenario.d
 const coreMoney=n=>Number(n).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:4});
 const coreSum=(rows,key)=>rows.reduce((total,row)=>total+(Number(row[key])||0),0);
 const coreCompany=name=>name.replace(/（第二轮）$/,'');
-const workbookHref='source-data.js?v=20261026-dili';
-const coreProfileKey='diki-public-fof-regional-profile-v2';
-const coreReviewKey='diki-public-fof-core-review-v1';
+const workbookHref='source-data.js?v=20261130-workbook';
+const coreProfileKey='diki-internal-20260710-fof-regional-profile-v2';
+const coreReviewKey='diki-internal-20260710-fof-core-review-v1';
 let coreProfiles={},coreReviews={};
 try{coreProfiles=JSON.parse(localStorage.getItem(coreProfileKey)||'{}')||{}}catch{coreProfiles={}}
 try{coreReviews=JSON.parse(localStorage.getItem(coreReviewKey)||'{}')||{}}catch{coreReviews={}}

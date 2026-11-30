@@ -1,6 +1,6 @@
 'use strict';
 // Local monitoring workflow. Signals are internal screening rules, never legal findings or trading instructions.
-const rmKey='diki-public-project-risk-monitor-v1',rmRuleVersion='internal-monitor-20261021';
+const rmKey='diki-internal-20260710-project-risk-monitor-v1',rmRuleVersion='internal-monitor-20261021';
 const rmUI={tab:'radar',project:'',event:'',query:'',level:'all',demo:false,notice:'',actor:'',answer:'',busy:false};
 const rmE=v=>escapeHTML(String(v??'')),rmClone=v=>JSON.parse(JSON.stringify(v)),rmNow=()=>new Date().toISOString(),rmToday=()=>new Date().toLocaleDateString('sv-SE'),rmId=p=>p+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
 const rmDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;

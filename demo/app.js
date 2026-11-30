@@ -151,7 +151,7 @@ const currentDate=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',
 const percent=(n,d)=>d?num(100*n/d,1)+'%':'—';
 const escapeHTML=(s)=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sourceUrl=()=>'source-data.js';
-const sourceLink=()=>'<span class="demo-badge">虚构演示样本 · 无原始附件</span>';
+const sourceLink=()=>'<span class="demo-badge">原始Excel · 截至2026-07-10</span>';
 const badge=(text,kind='source')=>`<span class="${kind==='demo'?'demo-badge':'source-badge'}">${escapeHTML(text)}</span>`;
 const card=(title,body,sub='',actions='')=>`<div class="card"><div class="card-head"><div><div class="card-title">${title}</div>${sub?`<div class="card-sub">${sub}</div>`:''}</div>${actions}</div><div class="pad">${body}</div></div>`;
 const stat=(title,value,unit,note)=>`<div class="stat-box"><span>${title}</span><strong>${value}<small>${unit}</small></strong><p>${note}</p></div>`;

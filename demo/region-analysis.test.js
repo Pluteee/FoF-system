@@ -14,5 +14,5 @@ run("raSelect('fund','activity');raSelect('direct','activity')");assert.equal(ru
 run("dx.region='shanghai';raDashboard()");assert.equal(run('raState.region'),'shanghai');assert.equal(run('raState.object'),'combined');assert.equal(run('raState.dimension'),'industry');assert(!run('raBody()').includes('43.24 亿'));
 listeners.click[0]({target:{closest:()=>({dataset:{raDimension:'stage'}})}});assert.equal(run('raState.dimension'),'stage');
 assert.equal(run('dxRegionIndustry()'),run('raDashboard()'));assert(!source.includes('近期正面动态'));
-assert(Math.abs(run('dxSum(dxRegionFunds("shenzhen"),"request")+dxSum(dxRegionDeals("shenzhen"),"request")')-42.1267)<1e-7);
+assert(Math.abs(run('dxSum(dxRegionFunds("shenzhen"),"request")+dxSum(dxRegionDeals("shenzhen"),"request")-sourceWorkbook.controls.funds.request-sourceWorkbook.controls.deals.request'))<1e-7);
 console.log('regional analysis: flow before industries, one object/dimension, all tabs, isolated populations and units, stage/geography/activity consolidation, region reset, filter actions and renamed updates OK');

@@ -1,6 +1,6 @@
 'use strict';
 // Prospects remain separate from fund/project registers and confirmed reporting snapshots.
-const foKey='diki-public-workflow-prospects-v1';
+const foKey='diki-internal-20260710-workflow-prospects-v1';
 const foStages=['接洽中','初筛评估','立项','尽调','投决准备','决策通过','暂缓','终止'];
 const foState={kind:'全部',stage:'全部',query:'',selected:null,editing:false,dimension:'sector',basis:'count'};
 const foScope=()=>fsAccount()?.version==='region'?`region:${fsRegion.id}`:`fund:${fsFund.id}`;

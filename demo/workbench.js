@@ -3,8 +3,8 @@
 labels.reporting='协同填报';
 labels.aiworkbench='AI 尽调工作台';
 
-const wbStoreKey='diki-public-demo-reporting-v1';
-const wbAiKey='diki-public-demo-dd-cases-v1';
+const wbStoreKey='diki-internal-20260710-demo-reporting-v1';
+const wbAiKey='diki-internal-20260710-demo-dd-cases-v1';
 const wbE=value=>escapeHTML(String(value??''));
 const wbRead=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key)||'null');return value&&Array.isArray(value)?value:fallback}catch{return fallback}};
 const wbRecords=wbRead(wbStoreKey,[]);

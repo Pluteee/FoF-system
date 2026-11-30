@@ -1,5 +1,5 @@
 'use strict';
-const icConfigKey='diki-public-simulation-committee-config-v1',icHistoryKey='diki-public-simulation-committee-history-v1';
+const icConfigKey='diki-internal-20260710-simulation-committee-config-v1',icHistoryKey='diki-internal-20260710-simulation-committee-history-v1';
 const icState={tab:'research',scope:null,members:null,mode:'system',facts:{},result:null,caseId:'manual'};
 const icAllowed=()=>['region','fund'].includes(fsAccount()?.version);
 const icScope=()=>`${fsAccount().version}:${fsObject[fsAccount().version].id}`;
